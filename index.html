@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Primer Microfrontend</title>
+    <meta name="description" content="Una demostración de microfrontends con Web Components">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Estilos principales -->
+    <link rel="stylesheet" href="styles/main.css">
+    
+    <!-- Preload para mejor performance -->
+    <link rel="preload" href="components/header-info.js" as="script">
+    <link rel="preload" href="components/content-info.js" as="script">
+    <link rel="preload" href="components/content2-info.js" as="script">
+    <link rel="preload" href="components/footer-info.js" as="script">
+</head>
+<body>
+    <!-- Microfrontends -->
+    <header-info></header-info>
+    
+    <main class="container">
+        <content-info></content-info>
+        <content2-info></content2-info>
+    </main>
+    
+    <footer-info></footer-info>
+
+    <!-- Carga de Web Components -->
+    <script type="module" src="components/header-info.js"></script>
+    <script type="module" src="components/content-info.js"></script>
+    <script type="module" src="components/content2-info.js"></script>
+    <script type="module" src="components/footer-info.js"></script>
+    
+    <!-- Script de inicialización -->
+    <script type="module">
+        console.log('Microfrontends cargados correctamente');
+        
+        // Verificar que todos los componentes estén registrados
+        const components = ['header-info', 'content-info', 'content2-info', 'footer-info'];
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            components.forEach(component => {
+                if (customElements.get(component)) {
+                    console.log(`${component} registrado`);
+                } else {
+                    console.warn(`${component} no registrado`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
